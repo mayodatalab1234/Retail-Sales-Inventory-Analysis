@@ -190,10 +190,8 @@ Four related tables:
 |---|---|
 | `README.md` | This document — overview, findings, recommendations |
 | `CASE_STUDY.md` | Portfolio case study narrative |
-| `project2.sql` | CREATE TABLE statements |
-| `seed_data.sql` | INSERT statements for the synthetic dataset |
-| `queries.sql` | All 9 analysis queries with comments |
-| `screenshots/` | Result grids for each query |
+| `project2.sql` | Dataset INSERT statements and all 9 analysis queries |
+| `screenshots/` | Nine MySQL Workbench screenshots showing query results |
 
 ---
 
