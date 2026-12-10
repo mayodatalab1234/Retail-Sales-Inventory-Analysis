@@ -190,7 +190,7 @@ Four related tables:
 |---|---|
 | `README.md` | This document — overview, findings, recommendations |
 | `CASE_STUDY.md` | Portfolio case study narrative |
-| `schema.sql` | CREATE TABLE statements |
+| `project2.sql` | CREATE TABLE statements |
 | `seed_data.sql` | INSERT statements for the synthetic dataset |
 | `queries.sql` | All 9 analysis queries with comments |
 | `screenshots/` | Result grids for each query |

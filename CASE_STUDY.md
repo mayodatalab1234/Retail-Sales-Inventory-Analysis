@@ -83,7 +83,7 @@ GROUP BY order_status
 ORDER BY order_count DESC;
 ```
 
-For unsold products, a `LEFT JOIN` from `products` to `order_items` with `WHERE oi.product_id IS NULL` finds products that appear in the catalogue but never in a sale.
+For products absent from all order items, a `LEFT JOIN` from `products` to `order_items` with `WHERE oi.product_id IS NULL` finds catalogue entries with no order-item records. This dataset returns no rows. Because the query does not filter order status, an appearance in a pending order also counts; it does not prove that every product has a completed sale.
 
 ### Step 4 — Validate the numbers
 
@@ -117,7 +117,7 @@ Revenue climbed from ₦76,500.00 in January to ₦155,000.00 in March, then dro
 
 ### Inventory is mostly healthy
 
-Only the Desk Lamp fell below the 15-unit reorder threshold, at 12 units. Every other product has comfortable stock. No product in the catalogue has zero sales.
+Only the Desk Lamp fell below the 15-unit reorder threshold, at 12 units. Every other product is at or above the 15-unit threshold. No product is absent from all order-item records; this does not necessarily mean every product has a completed sale.
 
 ---
 
@@ -154,7 +154,7 @@ Only the Desk Lamp fell below the 15-unit reorder threshold, at 12 units. Every 
 ## Limitations
 
 - The dataset is synthetic — 8 customers, 10 products, 20 orders. It demonstrates method, not market reality.
-- Pending and cancelled orders have no line items, so they contribute nothing to revenue. This is intentional and realistic, but it means those orders cannot be analysed at product level.
+- Revenue calculations include completed orders only. Orders 15 and 16 are pending but have line items; orders 17–20 (pending/cancelled) have no line items. Pending and cancelled orders are excluded from reported revenue.
 - Five months is too short to establish seasonality.
 - No cost data is available, so margins cannot be calculated — only revenue.
 
