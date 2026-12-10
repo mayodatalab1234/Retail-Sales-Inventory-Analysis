@@ -138,7 +138,23 @@ Four related tables:
 
 ---
 
-### 7. Low Stock Alert
+### 7. Average Order Value
+
+**Question:** What is the average revenue per completed order?
+
+**Result:** ₦34,150.00 across 14 completed orders.
+
+---
+
+### 8. Products Never Ordered
+
+**Question:** Which products do not appear in any order item?
+
+**Result:** No products are returned. Every catalogue product appears at least once in `order_items`. This includes order items attached to pending orders, so it should not be interpreted as proof that every product has a completed sale.
+
+---
+
+### 9. Low Stock Alert
 
 **Question:** Which products are running low?
 
@@ -146,7 +162,7 @@ Four related tables:
 |---|---|---|---|
 | Desk Lamp | Accessories | 12 | 12,000.00 |
 
-**Insight:** Only the Desk Lamp falls below the 15-unit threshold. That is comfortable for now, but it is the product with the lowest starting stock (12 units) and it has already sold 4.
+**Insight:** Only the Desk Lamp falls below the 15-unit threshold, with 12 units in stock. It appears in order items for 4 units across completed and pending orders.
 
 **Recommendation:** Set a reorder point at 10 units for the Desk Lamp. For higher-volume products like the Pen Pack and Phone Case (300 and 200 units), the current threshold of 15 is too low to be useful — a percentage-based threshold would be more realistic.
 
@@ -178,7 +194,7 @@ Four related tables:
 ## Limitations
 
 - The dataset is synthetic and small (8 customers, 20 orders). Findings are illustrative, not statistically robust.
-- Orders 15–20 (Pending and Cancelled) have no line items recorded, so they contribute zero to revenue calculations. This is intentional — pending orders have not been fulfilled.
+- Revenue calculations include completed orders only. Orders 15 and 16 are pending but have line items; orders 17–20 (pending/cancelled) have no line items. Pending and cancelled orders are excluded from reported revenue.
 - The analysis covers only five months, which is too short to establish seasonality.
 - No cost data is available, so profit margins cannot be calculated — only revenue.
 
